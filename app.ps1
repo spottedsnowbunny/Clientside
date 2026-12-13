@@ -249,6 +249,8 @@ Show-Tab "Profile"
 # ---------- state ----------
 $script:Badges = New-Object System.Collections.ArrayList
 $script:HasId = $false
+$script:Loading = $false
+$script:UserEdited = $false   # true once you've typed or changed something since the last load
 $script:LoadedCosmetics = @{}   # slot -> text shown when loaded, to tell what you changed
 $script:KeepStreams = @()       # animated GIF previews need their data kept around
 
@@ -267,11 +269,21 @@ function Show-Badges {
 function Add-BadgeToList($badge) {
     if ($script:Badges.Count -ge $MaxBadges) { throw "$MaxBadges badges max. Remove one first." }
     [void]$script:Badges.Add($badge)
+    $script:UserEdited = $true
     Show-Badges
+}
+
+# Unlocks Apply etc. once Discord has told Clientside who you are
+function Set-Unlocked([bool]$hasId) {
+    $script:HasId = $hasId
+    if ($hasId) { $warn.Text = "" } else { $warn.Text = "Open Discord and log in. This unlocks by itself once Discord has loaded." }
+    $btnApply.Enabled = $hasId; $btnReset.Enabled = $hasId; $btnCopyFrom.Enabled = $hasId
 }
 
 function Load-State {
     $st = Get-State
+    $script:Loading = $true   # filling the boxes isn't you editing them
+    try {
     foreach ($k in $boxes.Keys) { $boxes[$k].Text = $st.Profile[$k] }
     $tbHandle.Text = $st.Handle
     $chkRole.Checked = $st.OverrideRoleColor
@@ -286,10 +298,10 @@ function Load-State {
     foreach ($b in $st.Badges) { [void]$script:Badges.Add($b) }
     Show-Badges
     $gradient.Invalidate()
+    } finally { $script:Loading = $false }
 
-    $script:HasId = [bool]$st.Id
-    if ($script:HasId) { $warn.Text = "" } else { $warn.Text = "Open Discord and log in. This unlocks by itself once Discord has loaded." }
-    $btnApply.Enabled = $script:HasId; $btnReset.Enabled = $script:HasId; $btnCopyFrom.Enabled = $script:HasId
+    $script:UserEdited = $false
+    Set-Unlocked ([bool]$st.Id)
 }
 
 function Busy([string]$msg) {
@@ -341,6 +353,11 @@ function Show-Preview([string]$url, $box) {
 }
 
 # ---------- events ----------
+$markEdited = { if (-not $script:Loading) { $script:UserEdited = $true } }
+foreach ($tb in @($boxes.Values) + @($cosmeticBoxes.Values) + @($tbHandle, $tbThemePrimary, $tbThemeAccent)) { $tb.Add_TextChanged($markEdited) }
+$chkRole.Add_CheckedChanged($markEdited)
+
+
 $gradient.Add_Paint({
     param($sender, $e)
     $c1 = Get-HexColor $tbThemePrimary.Text
@@ -381,6 +398,7 @@ $btnRemoveBadge.Add_Click({
     if ($badgeList.SelectedIndices.Count) { $i = $badgeList.SelectedIndices[0] }
     if ($i -lt 0) { Note "Click a badge in the list first." $ColRed; return }
     $script:Badges.RemoveAt($i)
+    $script:UserEdited = $true
     Show-Badges
     Note "Badge removed. Click Apply to save."
 })
@@ -640,7 +658,12 @@ $timer = New-Object System.Windows.Forms.Timer
 $timer.Interval = 3000
 $timer.Add_Tick({
     if ($script:HasId) { $timer.Stop(); return }
-    try { Load-State } catch {}
+    $st = $null
+    try { $st = Get-State } catch { return }
+    if (-not $st.Id) { return }
+    $timer.Stop()
+    # Discord is ready. Fill in your current look, unless you've already started typing.
+    if ($script:UserEdited) { Set-Unlocked $true } else { try { Load-State } catch { Set-Unlocked $true } }
 })
 $timer.Start()
 

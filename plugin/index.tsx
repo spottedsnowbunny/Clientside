@@ -117,6 +117,7 @@ function updateMe(change: (current: Record<string, any> | undefined) => Record<s
 
     // reassign the whole object so every open name/profile re-renders right away
     editUsers.users = users;
+    saveStateSoon();
 }
 
 const editMe = (patch: Record<string, unknown>) => updateMe(cur => ({ ...(cur ?? {}), ...patch }));
@@ -152,6 +153,7 @@ const applyHandleSoon = () => { setTimeout(applyHandle, 0); };
 function setHandle(raw: string) {
     settings.store.handle = raw.trim().replace(/^@/, "").toLowerCase().slice(0, 32);
     applyHandle();
+    saveStateSoon();
 }
 
 const catalogId = (icon: string) => icon.startsWith(DISCORD_PREFIX) ? icon.slice(DISCORD_PREFIX.length) : null;
@@ -169,6 +171,7 @@ function setBadges(list: CustomBadge[]) {
         .filter(isValidBadge)
         .slice(0, MAX_BADGES)
         .map(b => ({ icon: b.icon.trim(), name: b.name.trim().slice(0, 60) }));
+    saveStateSoon();
 }
 
 /** Finds a catalog badge from what someone typed: "nitro-opal", "nitro opal", "opal", "Account Age: Sapling"... */
@@ -188,6 +191,7 @@ function restoreDefault() {
     settings.store.badges = [];
     settings.store.themeColors = null;
     setHandle("");
+    saveStateSoon();
 }
 
 // ---- Nitro profile theme ----
@@ -199,6 +203,84 @@ function parseHex(v: unknown, what: string): number {
 
 function setThemeColors(colors: [string, string] | null) {
     settings.store.themeColors = colors ? [parseHex(colors[0], "Primary color"), parseHex(colors[1], "Accent color")] : null;
+    saveStateSoon();
+}
+
+// ---- Clientside's own save file (bridge/state.json) ----
+// Your look is also kept in Vencord's settings, but if that file can't be written (antivirus,
+// permissions...) it would be lost on restart. So the plugin keeps its own copy, restores it when
+// Discord connects, and the Clientside app reads your account ID and current look from it.
+let restoreDone = false;
+let saveTimer: ReturnType<typeof setTimeout> | undefined;
+
+function snapshot() {
+    const id = myId();
+    const users = (Settings.plugins.EditUsers as any).users ?? {};
+    return {
+        version: 1,
+        myId: id ?? null,
+        override: id && users[id] ? clone(users[id]) : null,
+        handle: settings.store.handle || "",
+        badges: clone(settings.store.badges ?? []),
+        themeColors: settings.store.themeColors ?? null,
+        savedAt: Date.now()
+    };
+}
+
+async function saveStateNow() {
+    clearTimeout(saveTimer);
+    // never save before restoring, or an empty start would overwrite your saved look
+    if (!Native || !restoreDone || !myId()) return;
+    try {
+        await Native.writeState(JSON.stringify(snapshot()));
+    } catch (e) {
+        console.error("[Clientside] couldn't save state", e);
+    }
+}
+
+function saveStateSoon() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(saveStateNow, 200);
+}
+
+let restoring: Promise<void> | undefined;
+
+/** Restores your saved look once per start. Safe to call from several places at once. */
+function restoreState(): Promise<void> {
+    if (restoreDone || !Native) return Promise.resolve();
+    restoring ??= doRestore().finally(() => { restoring = undefined; });
+    return restoring;
+}
+
+async function doRestore() {
+    const id = myId();
+    if (!id || !Native) return; // try again once Discord knows who you are
+
+    try {
+        const text = await Native.readState();
+        const saved = text ? JSON.parse(text) : null;
+        if (saved && saved.myId === id) {
+            const editUsers = Settings.plugins.EditUsers as any;
+            editUsers.enabled = true;
+            const users: Record<string, any> = clone(editUsers.users ?? {});
+            if (saved.override && typeof saved.override === "object" && Object.keys(saved.override).length) users[id] = saved.override;
+            else delete users[id];
+            editUsers.users = users;
+
+            settings.store.handle = typeof saved.handle === "string" ? saved.handle : "";
+            settings.store.badges = Array.isArray(saved.badges) ? saved.badges.filter(isValidBadge).slice(0, MAX_BADGES) : [];
+            const theme = saved.themeColors;
+            settings.store.themeColors = Array.isArray(theme) && theme.length === 2 && theme.every(n => Number.isInteger(n) && n >= 0 && n <= 0xffffff)
+                ? [theme[0], theme[1]]
+                : null;
+        }
+    } catch (e) {
+        console.error("[Clientside] couldn't restore state", e);
+    }
+
+    restoreDone = true;
+    applyHandle();
+    await saveStateNow(); // writes your account ID even when there was nothing to restore
 }
 
 const myTheme = (profile: any): [number, number] | null => {
@@ -300,6 +382,7 @@ async function checkBridge() {
         if (!UserStore.getCurrentUser()) return;
         ready = true;
     }
+    if (!restoreDone) await restoreState();
     polling = true;
     try {
         const text = await Native.takePending();
@@ -316,6 +399,7 @@ async function checkBridge() {
         try {
             if (req.reload !== true) requireId();
             await applyRequest(req);
+            await saveStateNow(); // so the app reads the new look right after this answer
             await Native.ack(req.id, true, "applied");
             if (req.reload === true) setTimeout(() => location.reload(), 250);
         } catch (e) {
@@ -592,6 +676,7 @@ export default definePlugin({
             myId();
             applyHandleSoon();
             ready = true;
+            restoreState();
         },
         CURRENT_USER_UPDATE: applyHandleSoon,
         USER_UPDATE: applyHandleSoon

@@ -82,6 +82,7 @@ The icons are built into the plugin, so Discord never has to download anything.
 
 The app writes your changes to `%LOCALAPPDATA%\Clientside\bridge\pending.json`. The plugin running inside Discord checks for that file every second. It applies the changes live, then writes `applied.json` so the app knows it worked.
 
+- The plugin also keeps its own copy of your look in `bridge\state.json` and restores it every time Discord starts. Your changes stick even if something on your PC (like antivirus) stops Vencord from saving its own settings file. The app reads your current look and account ID from this file too.
 - If Discord **isn't open**, the app opens it. The plugin waits until Discord has fully loaded, then applies your changes. Shop items need Discord running to look them up, which is why it works this way.
 - If Discord **doesn't answer** (within 15 seconds, or 90 while it's starting), a Discord update probably removed the mod. The app then closes Discord, saves what it can directly and reopens it. Click **Repair Discord** after that.
 

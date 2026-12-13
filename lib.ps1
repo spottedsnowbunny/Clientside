@@ -10,6 +10,9 @@ $VencordDir   = Join-Path $Root "Vencord"
 $BinDir       = Join-Path $Root "bin"
 $SettingsDir  = Join-Path $env:APPDATA "Vencord\settings"
 $SettingsFile = Join-Path $SettingsDir "settings.json"
+$BridgeDir    = Join-Path $Root "bridge"
+# The plugin's own copy of your look + your account ID (doesn't depend on Vencord's settings file)
+$StateFile    = Join-Path $BridgeDir "state.json"
 
 # Fields stored in Vencord's EditUsers plugin, and what the app calls them
 $ProfileFields = [ordered]@{
@@ -106,7 +109,18 @@ function Invoke-VencordInstaller([string[]]$flags) {
 }
 
 # ---------- reading your current look ----------
+function Read-BridgeState {
+    if (-not (Test-Path $StateFile)) { return $null }
+    try {
+        $raw = [IO.File]::ReadAllText($StateFile)
+        if ($raw.Trim()) { return $raw | ConvertFrom-Json }
+    } catch { }
+    return $null
+}
+
 function Get-MyId($settings) {
+    $bs = Read-BridgeState
+    if ($bs -and $bs.myId) { return [string]$bs.myId }
     $cs = Get-Child (Get-Child $settings "plugins") "Clientside"
     if (-not $cs.myId) {
         throw "Clientside doesn't know your account yet. Open Discord once (logged in), then try again."
@@ -114,53 +128,71 @@ function Get-MyId($settings) {
     return [string]$cs.myId
 }
 
-# Returns @{ Id; Profile = @{field = value}; Handle; Badges = @(...) }
+# Copies one EditUsers-style override (display name, colors, cosmetics...) into a Get-State result
+function Add-OverrideToState($state, $override) {
+    if (-not $override) { return }
+    foreach ($k in $ProfileFields.Keys) {
+        $v = $override.PSObject.Properties[$k]
+        if ($v -and $null -ne $v.Value) { $state.Profile[$k] = [string]$v.Value }
+    }
+    $f = $override.PSObject.Properties["flags"]
+    if ($f) { $state.OverrideRoleColor = (([int]$f.Value) -band 64) -ne 0 }
+    foreach ($k in $CosmeticSlots.Keys) {
+        $c = $override.PSObject.Properties[$k]
+        if (-not $c -or -not $c.Value) { continue }
+        if ($c.Value -is [string]) {
+            $state.Cosmetics[$k] = @{ Sku = ""; Name = "(copied)" }
+        } else {
+            $state.Cosmetics[$k] = @{ Sku = [string]$c.Value.skuId; Name = [string]$c.Value.name }
+        }
+    }
+}
+
+# Returns @{ Id; Profile = @{field = value}; Handle; Badges; OverrideRoleColor; ThemePrimary; ThemeAccent; Cosmetics }
+# Reads the plugin's own state file first, and Vencord's settings file only if that doesn't exist yet.
 function Get-State {
-    $s = Read-Settings
-    $plugins = Get-Child $s "plugins"
-    $cs = Get-Child $plugins "Clientside"
     $state = @{
-        Id      = [string]$cs.myId
-        Profile = @{}
-        Handle  = [string]$cs.handle
+        Id           = ""
+        Profile      = @{}
+        Handle       = ""
         OverrideRoleColor = $false
-        Badges  = @($cs.badges | Where-Object { $_ })
+        Badges       = @()
         ThemePrimary = ""
         ThemeAccent  = ""
         Cosmetics    = @{}   # slot -> @{ Sku = "..."; Name = "..." }
     }
-    $theme = @($cs.themeColors | Where-Object { $null -ne $_ })
+    foreach ($k in $ProfileFields.Keys) { $state.Profile[$k] = "" }
+    foreach ($k in $CosmeticSlots.Keys) { $state.Cosmetics[$k] = @{ Sku = ""; Name = "" } }
+
+    $bs = Read-BridgeState
+    if ($bs -and $bs.myId) {
+        $state.Id = [string]$bs.myId
+        $state.Handle = [string]$bs.handle
+        $state.Badges = @($bs.badges | Where-Object { $_ })
+        $theme = @($bs.themeColors | Where-Object { $null -ne $_ })
+        Add-OverrideToState $state $bs.override
+    } else {
+        $s = Read-Settings
+        $plugins = Get-Child $s "plugins"
+        $cs = Get-Child $plugins "Clientside"
+        $state.Id = [string]$cs.myId
+        $state.Handle = [string]$cs.handle
+        $state.Badges = @($cs.badges | Where-Object { $_ })
+        $theme = @($cs.themeColors | Where-Object { $null -ne $_ })
+        if ($state.Id) {
+            $me = (Get-Child (Get-Child $plugins "EditUsers") "users").PSObject.Properties[$state.Id]
+            if ($me) { Add-OverrideToState $state $me.Value }
+        }
+    }
+
     if ($theme.Count -eq 2) {
         $state.ThemePrimary = "{0:x6}" -f [int]$theme[0]
         $state.ThemeAccent  = "{0:x6}" -f [int]$theme[1]
-    }
-    foreach ($k in $CosmeticSlots.Keys) { $state.Cosmetics[$k] = @{ Sku = ""; Name = "" } }
-    foreach ($k in $ProfileFields.Keys) { $state.Profile[$k] = "" }
-    if ($state.Id) {
-        $me = (Get-Child (Get-Child $plugins "EditUsers") "users").PSObject.Properties[$state.Id]
-        if ($me) {
-            foreach ($k in $ProfileFields.Keys) {
-                $v = $me.Value.PSObject.Properties[$k]
-                if ($v -and $null -ne $v.Value) { $state.Profile[$k] = [string]$v.Value }
-            }
-            $f = $me.Value.PSObject.Properties["flags"]
-            if ($f) { $state.OverrideRoleColor = (([int]$f.Value) -band 64) -ne 0 }
-            foreach ($k in $CosmeticSlots.Keys) {
-                $c = $me.Value.PSObject.Properties[$k]
-                if (-not $c -or -not $c.Value) { continue }
-                if ($c.Value -is [string]) {
-                    $state.Cosmetics[$k] = @{ Sku = ""; Name = "(copied)" }
-                } else {
-                    $state.Cosmetics[$k] = @{ Sku = [string]$c.Value.skuId; Name = [string]$c.Value.name }
-                }
-            }
-        }
     }
     return $state
 }
 
 # ---------- saving changes ----------
-$BridgeDir = Join-Path $Root "bridge"
 
 function Test-DiscordRunning {
     foreach ($b in $Branches) {
