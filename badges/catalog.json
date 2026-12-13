@@ -1,0 +1,674 @@
+[
+  {
+    "id": "nitro",
+    "name": "Discord Nitro",
+    "category": "Nitro",
+    "earned": "Having an active Nitro, Nitro Classic or Nitro Basic subscription.",
+    "tooltip": "Subscriber since Jan 1, 2024",
+    "file": "nitro.png"
+  },
+  {
+    "id": "nitro-bronze",
+    "name": "Nitro Bronze",
+    "category": "Nitro",
+    "earned": "Subscribing to Nitro for 1 month.",
+    "tooltip": "Subscriber since Jan 1, 2026",
+    "file": "nitro-bronze.png"
+  },
+  {
+    "id": "nitro-silver",
+    "name": "Nitro Silver",
+    "category": "Nitro",
+    "earned": "Subscribing to Nitro for 3 months.",
+    "tooltip": "Subscriber since Sep 1, 2025",
+    "file": "nitro-silver.png"
+  },
+  {
+    "id": "nitro-gold",
+    "name": "Nitro Gold",
+    "category": "Nitro",
+    "earned": "Subscribing to Nitro for 6 months.",
+    "tooltip": "Subscriber since Jun 1, 2025",
+    "file": "nitro-gold.png"
+  },
+  {
+    "id": "nitro-platinum",
+    "name": "Nitro Platinum",
+    "category": "Nitro",
+    "earned": "Subscribing to Nitro for 12 months.",
+    "tooltip": "Subscriber since Dec 1, 2024",
+    "file": "nitro-platinum.png"
+  },
+  {
+    "id": "nitro-diamond",
+    "name": "Nitro Diamond",
+    "category": "Nitro",
+    "earned": "Subscribing to Nitro for 24 months.",
+    "tooltip": "Subscriber since Dec 1, 2023",
+    "file": "nitro-diamond.png"
+  },
+  {
+    "id": "nitro-emerald",
+    "name": "Nitro Emerald",
+    "category": "Nitro",
+    "earned": "Subscribing to Nitro for 36 months.",
+    "tooltip": "Subscriber since Dec 1, 2022",
+    "file": "nitro-emerald.png"
+  },
+  {
+    "id": "nitro-ruby",
+    "name": "Nitro Ruby",
+    "category": "Nitro",
+    "earned": "Subscribing to Nitro for 60 months.",
+    "tooltip": "Subscriber since Dec 1, 2020",
+    "file": "nitro-ruby.png"
+  },
+  {
+    "id": "nitro-opal",
+    "name": "Nitro Opal",
+    "category": "Nitro",
+    "earned": "Subscribing to Nitro for 72+ months.",
+    "tooltip": "Subscriber since Dec 1, 2019",
+    "file": "nitro-opal.png"
+  },
+  {
+    "id": "boost-1",
+    "name": "Server Booster (1 month)",
+    "category": "Server Boosting",
+    "earned": "Boosting a server.",
+    "tooltip": "Server boosting since Nov 1, 2026",
+    "file": "boost-1.png"
+  },
+  {
+    "id": "boost-2",
+    "name": "Server Booster (2 months)",
+    "category": "Server Boosting",
+    "earned": "Boosting a server for 2 months straight.",
+    "tooltip": "Server boosting since Oct 1, 2026",
+    "file": "boost-2.png"
+  },
+  {
+    "id": "boost-3",
+    "name": "Server Booster (3 months)",
+    "category": "Server Boosting",
+    "earned": "Boosting a server for 3 months straight.",
+    "tooltip": "Server boosting since Sep 1, 2026",
+    "file": "boost-3.png"
+  },
+  {
+    "id": "boost-4",
+    "name": "Server Booster (6 months)",
+    "category": "Server Boosting",
+    "earned": "Boosting a server for 6 months straight.",
+    "tooltip": "Server boosting since Jun 1, 2026",
+    "file": "boost-4.png"
+  },
+  {
+    "id": "boost-5",
+    "name": "Server Booster (9 months)",
+    "category": "Server Boosting",
+    "earned": "Boosting a server for 9 months straight.",
+    "tooltip": "Server boosting since Mar 1, 2026",
+    "file": "boost-5.png"
+  },
+  {
+    "id": "boost-6",
+    "name": "Server Booster (1 year)",
+    "category": "Server Boosting",
+    "earned": "Boosting a server for 1 year straight.",
+    "tooltip": "Server boosting since Dec 1, 2025",
+    "file": "boost-6.png"
+  },
+  {
+    "id": "boost-7",
+    "name": "Server Booster (1 year 3 months)",
+    "category": "Server Boosting",
+    "earned": "Boosting a server for 15 months straight.",
+    "tooltip": "Server boosting since Sep 1, 2025",
+    "file": "boost-7.png"
+  },
+  {
+    "id": "boost-8",
+    "name": "Server Booster (1 year 6 months)",
+    "category": "Server Boosting",
+    "earned": "Boosting a server for 18 months straight.",
+    "tooltip": "Server boosting since Jun 1, 2025",
+    "file": "boost-8.png"
+  },
+  {
+    "id": "boost-9",
+    "name": "Server Booster (2 years)",
+    "category": "Server Boosting",
+    "earned": "Boosting a server for 2 years straight.",
+    "tooltip": "Server boosting since Dec 1, 2024",
+    "file": "boost-9.png"
+  },
+  {
+    "id": "account-age-seed",
+    "name": "Account Age: Seed",
+    "category": "Account Age",
+    "earned": "Having a Discord account for 1 year.",
+    "tooltip": "Account Age: Seed",
+    "file": "account-age-seed.png"
+  },
+  {
+    "id": "account-age-sprout",
+    "name": "Account Age: Sprout",
+    "category": "Account Age",
+    "earned": "Having a Discord account for 2 years.",
+    "tooltip": "Account Age: Sprout",
+    "file": "account-age-sprout.png"
+  },
+  {
+    "id": "account-age-bud",
+    "name": "Account Age: Bud",
+    "category": "Account Age",
+    "earned": "Having a Discord account for 3 years.",
+    "tooltip": "Account Age: Bud",
+    "file": "account-age-bud.png"
+  },
+  {
+    "id": "account-age-sapling",
+    "name": "Account Age: Sapling",
+    "category": "Account Age",
+    "earned": "Having a Discord account for 4 years.",
+    "tooltip": "Account Age: Sapling",
+    "file": "account-age-sapling.png"
+  },
+  {
+    "id": "account-age-blossom",
+    "name": "Account Age: Blossom",
+    "category": "Account Age",
+    "earned": "Having a Discord account for 5 years.",
+    "tooltip": "Account Age: Blossom",
+    "file": "account-age-blossom.png"
+  },
+  {
+    "id": "account-age-redwood",
+    "name": "Account Age: Redwood",
+    "category": "Account Age",
+    "earned": "Having a Discord account for 6 years.",
+    "tooltip": "Account Age: Redwood",
+    "file": "account-age-redwood.png"
+  },
+  {
+    "id": "account-age-sequoia",
+    "name": "Account Age: Sequoia",
+    "category": "Account Age",
+    "earned": "Having a Discord account for 7 years.",
+    "tooltip": "Account Age: Sequoia",
+    "file": "account-age-sequoia.png"
+  },
+  {
+    "id": "account-age-bristlecone",
+    "name": "Account Age: Bristlecone",
+    "category": "Account Age",
+    "earned": "Having a Discord account for 8 years.",
+    "tooltip": "Account Age: Bristlecone",
+    "file": "account-age-bristlecone.png"
+  },
+  {
+    "id": "account-age-stromatolite",
+    "name": "Account Age: Stromatolite",
+    "category": "Account Age",
+    "earned": "Having a Discord account for 9 years.",
+    "tooltip": "Account Age: Stromatolite",
+    "file": "account-age-stromatolite.png"
+  },
+  {
+    "id": "account-age-primordial",
+    "name": "Account Age: Primordial",
+    "category": "Account Age",
+    "earned": "Having a Discord account for 10+ years.",
+    "tooltip": "Account Age: Primordial",
+    "file": "account-age-primordial.png"
+  },
+  {
+    "id": "game-time-casual",
+    "name": "Game Time: Casual",
+    "category": "Game Time",
+    "earned": "Playing 1 hour of detectable PC games with Discord open.",
+    "tooltip": "Game Time: Casual",
+    "file": "game-time-casual.png"
+  },
+  {
+    "id": "game-time-recreational",
+    "name": "Game Time: Recreational",
+    "category": "Game Time",
+    "earned": "Playing 5 hours of detectable PC games with Discord open.",
+    "tooltip": "Game Time: Recreational",
+    "file": "game-time-recreational.png"
+  },
+  {
+    "id": "game-time-dedicated",
+    "name": "Game Time: Dedicated",
+    "category": "Game Time",
+    "earned": "Playing 20 hours of detectable PC games with Discord open.",
+    "tooltip": "Game Time: Dedicated",
+    "file": "game-time-dedicated.png"
+  },
+  {
+    "id": "game-time-committed",
+    "name": "Game Time: Committed",
+    "category": "Game Time",
+    "earned": "Playing 75 hours of detectable PC games with Discord open.",
+    "tooltip": "Game Time: Committed",
+    "file": "game-time-committed.png"
+  },
+  {
+    "id": "game-time-serious",
+    "name": "Game Time: Serious",
+    "category": "Game Time",
+    "earned": "Playing 150 hours of detectable PC games with Discord open.",
+    "tooltip": "Game Time: Serious",
+    "file": "game-time-serious.png"
+  },
+  {
+    "id": "game-time-devoted",
+    "name": "Game Time: Devoted",
+    "category": "Game Time",
+    "earned": "Playing 300 hours of detectable PC games with Discord open.",
+    "tooltip": "Game Time: Devoted",
+    "file": "game-time-devoted.png"
+  },
+  {
+    "id": "game-time-seasoned",
+    "name": "Game Time: Seasoned",
+    "category": "Game Time",
+    "earned": "Playing 500 hours of detectable PC games with Discord open.",
+    "tooltip": "Game Time: Seasoned",
+    "file": "game-time-seasoned.png"
+  },
+  {
+    "id": "game-time-ironclad",
+    "name": "Game Time: Ironclad",
+    "category": "Game Time",
+    "earned": "Playing 1,000 hours of detectable PC games with Discord open.",
+    "tooltip": "Game Time: Ironclad",
+    "file": "game-time-ironclad.png"
+  },
+  {
+    "id": "game-time-unshakeable",
+    "name": "Game Time: Unshakeable",
+    "category": "Game Time",
+    "earned": "Playing 2,000 hours of detectable PC games with Discord open.",
+    "tooltip": "Game Time: Unshakeable",
+    "file": "game-time-unshakeable.png"
+  },
+  {
+    "id": "game-time-eternal",
+    "name": "Game Time: Eternal",
+    "category": "Game Time",
+    "earned": "Playing 5,000+ hours of detectable PC games with Discord open.",
+    "tooltip": "Game Time: Eternal",
+    "file": "game-time-eternal.png"
+  },
+  {
+    "id": "game-variety-sampler",
+    "name": "Game Variety: Sampler",
+    "category": "Game Variety",
+    "earned": "Playing 2 different detectable PC games with Discord open.",
+    "tooltip": "Game Variety: Sampler",
+    "file": "game-variety-sampler.png"
+  },
+  {
+    "id": "game-variety-dabbler",
+    "name": "Game Variety: Dabbler",
+    "category": "Game Variety",
+    "earned": "Playing 5 different detectable PC games with Discord open.",
+    "tooltip": "Game Variety: Dabbler",
+    "file": "game-variety-dabbler.png"
+  },
+  {
+    "id": "game-variety-enthusiast",
+    "name": "Game Variety: Enthusiast",
+    "category": "Game Variety",
+    "earned": "Playing 10 different detectable PC games with Discord open.",
+    "tooltip": "Game Variety: Enthusiast",
+    "file": "game-variety-enthusiast.png"
+  },
+  {
+    "id": "game-variety-ranger",
+    "name": "Game Variety: Ranger",
+    "category": "Game Variety",
+    "earned": "Playing 15 different detectable PC games with Discord open.",
+    "tooltip": "Game Variety: Ranger",
+    "file": "game-variety-ranger.png"
+  },
+  {
+    "id": "game-variety-explorer",
+    "name": "Game Variety: Explorer",
+    "category": "Game Variety",
+    "earned": "Playing 20 different detectable PC games with Discord open.",
+    "tooltip": "Game Variety: Explorer",
+    "file": "game-variety-explorer.png"
+  },
+  {
+    "id": "game-variety-adventurer",
+    "name": "Game Variety: Adventurer",
+    "category": "Game Variety",
+    "earned": "Playing 30 different detectable PC games with Discord open.",
+    "tooltip": "Game Variety: Adventurer",
+    "file": "game-variety-adventurer.png"
+  },
+  {
+    "id": "game-variety-voyager",
+    "name": "Game Variety: Voyager",
+    "category": "Game Variety",
+    "earned": "Playing 40 different detectable PC games with Discord open.",
+    "tooltip": "Game Variety: Voyager",
+    "file": "game-variety-voyager.png"
+  },
+  {
+    "id": "game-variety-maverick",
+    "name": "Game Variety: Maverick",
+    "category": "Game Variety",
+    "earned": "Playing 60 different detectable PC games with Discord open.",
+    "tooltip": "Game Variety: Maverick",
+    "file": "game-variety-maverick.png"
+  },
+  {
+    "id": "game-variety-polymath",
+    "name": "Game Variety: Polymath",
+    "category": "Game Variety",
+    "earned": "Playing 80 different detectable PC games with Discord open.",
+    "tooltip": "Game Variety: Polymath",
+    "file": "game-variety-polymath.png"
+  },
+  {
+    "id": "game-variety-universalist",
+    "name": "Game Variety: Universalist",
+    "category": "Game Variety",
+    "earned": "Playing 100+ different detectable PC games with Discord open.",
+    "tooltip": "Game Variety: Universalist",
+    "file": "game-variety-universalist.png"
+  },
+  {
+    "id": "streaming-newcomer",
+    "name": "Streaming: Newcomer",
+    "category": "Streaming",
+    "earned": "Streaming to other people for 1 hour.",
+    "tooltip": "Streaming: Newcomer",
+    "file": "streaming-newcomer.png"
+  },
+  {
+    "id": "streaming-fledgling",
+    "name": "Streaming: Fledgling",
+    "category": "Streaming",
+    "earned": "Streaming to other people for 5 hours.",
+    "tooltip": "Streaming: Fledgling",
+    "file": "streaming-fledgling.png"
+  },
+  {
+    "id": "streaming-breakout",
+    "name": "Streaming: Breakout",
+    "category": "Streaming",
+    "earned": "Streaming to other people for 20 hours.",
+    "tooltip": "Streaming: Breakout",
+    "file": "streaming-breakout.png"
+  },
+  {
+    "id": "streaming-standout",
+    "name": "Streaming: Standout",
+    "category": "Streaming",
+    "earned": "Streaming to other people for 75 hours.",
+    "tooltip": "Streaming: Standout",
+    "file": "streaming-standout.png"
+  },
+  {
+    "id": "streaming-trendsetter",
+    "name": "Streaming: Trendsetter",
+    "category": "Streaming",
+    "earned": "Streaming to other people for 150 hours.",
+    "tooltip": "Streaming: Trendsetter",
+    "file": "streaming-trendsetter.png"
+  },
+  {
+    "id": "streaming-headliner",
+    "name": "Streaming: Headliner",
+    "category": "Streaming",
+    "earned": "Streaming to other people for 300 hours.",
+    "tooltip": "Streaming: Headliner",
+    "file": "streaming-headliner.png"
+  },
+  {
+    "id": "streaming-star",
+    "name": "Streaming: Star",
+    "category": "Streaming",
+    "earned": "Streaming to other people for 500 hours.",
+    "tooltip": "Streaming: Star",
+    "file": "streaming-star.png"
+  },
+  {
+    "id": "streaming-sensation",
+    "name": "Streaming: Sensation",
+    "category": "Streaming",
+    "earned": "Streaming to other people for 1,000 hours.",
+    "tooltip": "Streaming: Sensation",
+    "file": "streaming-sensation.png"
+  },
+  {
+    "id": "streaming-visionary",
+    "name": "Streaming: Visionary",
+    "category": "Streaming",
+    "earned": "Streaming to other people for 2,000 hours.",
+    "tooltip": "Streaming: Visionary",
+    "file": "streaming-visionary.png"
+  },
+  {
+    "id": "streaming-phenomenon",
+    "name": "Streaming: Phenomenon",
+    "category": "Streaming",
+    "earned": "Streaming to other people for 5,000+ hours.",
+    "tooltip": "Streaming: Phenomenon",
+    "file": "streaming-phenomenon.png"
+  },
+  {
+    "id": "gifting-patron",
+    "name": "Gifting: Patron",
+    "category": "Gifting",
+    "earned": "Sending 1 gift from the Shop or someone's Wishlist.",
+    "tooltip": "Gifting: Patron",
+    "file": "gifting-patron.png"
+  },
+  {
+    "id": "gifting-champion",
+    "name": "Gifting: Champion",
+    "category": "Gifting",
+    "earned": "Sending 2 gifts from the Shop or someone's Wishlist.",
+    "tooltip": "Gifting: Champion",
+    "file": "gifting-champion.png"
+  },
+  {
+    "id": "gifting-luminary",
+    "name": "Gifting: Luminary",
+    "category": "Gifting",
+    "earned": "Sending 3 gifts from the Shop or someone's Wishlist.",
+    "tooltip": "Gifting: Luminary",
+    "file": "gifting-luminary.png"
+  },
+  {
+    "id": "gifting-icon",
+    "name": "Gifting: Icon",
+    "category": "Gifting",
+    "earned": "Sending 6 gifts from the Shop or someone's Wishlist.",
+    "tooltip": "Gifting: Icon",
+    "file": "gifting-icon.png"
+  },
+  {
+    "id": "gifting-hero",
+    "name": "Gifting: Hero",
+    "category": "Gifting",
+    "earned": "Sending 10 gifts from the Shop or someone's Wishlist.",
+    "tooltip": "Gifting: Hero",
+    "file": "gifting-hero.png"
+  },
+  {
+    "id": "gifting-legend",
+    "name": "Gifting: Legend",
+    "category": "Gifting",
+    "earned": "Sending 20 gifts from the Shop or someone's Wishlist.",
+    "tooltip": "Gifting: Legend",
+    "file": "gifting-legend.png"
+  },
+  {
+    "id": "quest",
+    "name": "Completed a Quest",
+    "category": "Quests & Orbs",
+    "earned": "Completing a Discord Quest.",
+    "tooltip": "Completed a Quest",
+    "file": "quest.png"
+  },
+  {
+    "id": "orbs",
+    "name": "Orbs Apprentice",
+    "category": "Quests & Orbs",
+    "earned": "Buying it from the Orbs shop with Orbs earned from Quests.",
+    "tooltip": "Orbs Apprentice",
+    "file": "orbs.png"
+  },
+  {
+    "id": "active-developer",
+    "name": "Active Developer",
+    "category": "Developer & Apps",
+    "earned": "Owning an app that ran a global command in the last 30 days.",
+    "tooltip": "Active Developer",
+    "file": "active-developer.png"
+  },
+  {
+    "id": "early-bot-dev",
+    "name": "Early Verified Bot Developer",
+    "category": "Developer & Apps",
+    "earned": "Owning a verified bot before August 19, 2020. No longer obtainable.",
+    "tooltip": "Early Verified Bot Developer",
+    "file": "early-bot-dev.png"
+  },
+  {
+    "id": "supports-commands",
+    "name": "Supports Commands",
+    "category": "Developer & Apps",
+    "earned": "Shown on apps that use slash commands.",
+    "tooltip": "Supports Commands",
+    "file": "supports-commands.png"
+  },
+  {
+    "id": "automod",
+    "name": "Uses AutoMod",
+    "category": "Developer & Apps",
+    "earned": "Shown on apps with 100+ active AutoMod rules.",
+    "tooltip": "Uses AutoMod",
+    "file": "automod.png"
+  },
+  {
+    "id": "premium-app",
+    "name": "Premium App",
+    "category": "Developer & Apps",
+    "earned": "Shown on apps a server bought premium for.",
+    "tooltip": "This server has premium",
+    "file": "premium-app.png"
+  },
+  {
+    "id": "bug-hunter",
+    "name": "Discord Bug Hunter",
+    "category": "Bug Hunter",
+    "earned": "Being one of the most active Bug Hunters in Discord Testers.",
+    "tooltip": "Discord Bug Hunter",
+    "file": "bug-hunter.png"
+  },
+  {
+    "id": "bug-hunter-gold",
+    "name": "Discord Bug Hunter (Gold)",
+    "category": "Bug Hunter",
+    "earned": "Reaching the highest Bug Hunter level in Discord Testers.",
+    "tooltip": "Discord Bug Hunter",
+    "file": "bug-hunter-gold.png"
+  },
+  {
+    "id": "hypesquad-events",
+    "name": "HypeSquad Events",
+    "category": "HypeSquad",
+    "earned": "Attending or representing Discord at events. No longer obtainable.",
+    "tooltip": "HypeSquad Events",
+    "file": "hypesquad-events.png"
+  },
+  {
+    "id": "hypesquad-bravery",
+    "name": "HypeSquad Bravery",
+    "category": "HypeSquad",
+    "earned": "Being sorted into House Bravery by the HypeSquad quiz.",
+    "tooltip": "HypeSquad Bravery",
+    "file": "hypesquad-bravery.png"
+  },
+  {
+    "id": "hypesquad-brilliance",
+    "name": "HypeSquad Brilliance",
+    "category": "HypeSquad",
+    "earned": "Being sorted into House Brilliance by the HypeSquad quiz.",
+    "tooltip": "HypeSquad Brilliance",
+    "file": "hypesquad-brilliance.png"
+  },
+  {
+    "id": "hypesquad-balance",
+    "name": "HypeSquad Balance",
+    "category": "HypeSquad",
+    "earned": "Being sorted into House Balance by the HypeSquad quiz.",
+    "tooltip": "HypeSquad Balance",
+    "file": "hypesquad-balance.png"
+  },
+  {
+    "id": "hypesquad-balance-golden",
+    "name": "HypeSquad Balance (Golden)",
+    "category": "HypeSquad",
+    "earned": "House Balance members' badge turned gold for Snowsgiving 2019.",
+    "tooltip": "HypeSquad Balance",
+    "file": "hypesquad-balance-golden.png"
+  },
+  {
+    "id": "hypesquad-balance-koth",
+    "name": "HypeSquad Balance (King of the Hat)",
+    "category": "HypeSquad",
+    "earned": "A King of the Hat themed Balance badge from February 2019.",
+    "tooltip": "HypeSquad Balance",
+    "file": "hypesquad-balance-koth.png"
+  },
+  {
+    "id": "early-supporter",
+    "name": "Early Supporter",
+    "category": "Legacy & Events",
+    "earned": "Buying Nitro before October 10, 2018. No longer obtainable.",
+    "tooltip": "Early Supporter",
+    "file": "early-supporter.png"
+  },
+  {
+    "id": "partner",
+    "name": "Partnered Server Owner",
+    "category": "Legacy & Events",
+    "earned": "Owning a partnered server. No longer obtainable.",
+    "tooltip": "Partnered Server Owner",
+    "file": "partner.png"
+  },
+  {
+    "id": "legacy-username",
+    "name": "Originally Known As",
+    "category": "Legacy & Events",
+    "earned": "Keeping your old name#0000 username when Discord switched to new usernames.",
+    "tooltip": "Originally known as user#0001",
+    "file": "legacy-username.png"
+  },
+  {
+    "id": "last-meadow",
+    "name": "Last Meadow Online",
+    "category": "Legacy & Events",
+    "earned": "Playing Last Meadow Online between April 1 and 7, 2026.",
+    "tooltip": "Last Meadow Online",
+    "file": "last-meadow.png"
+  },
+  {
+    "id": "clown",
+    "name": "A Clown, For a Limited Time",
+    "category": "Legacy & Events",
+    "earned": "Unlocking every Lootbox reward in Discord's April Fools 2024 event.",
+    "tooltip": "A clown, for a limited time",
+    "file": "clown.png"
+  }
+]
