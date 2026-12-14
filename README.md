@@ -44,13 +44,19 @@ Decoration      [ shop link ]  Cozy Cat
 Profile Effect  [ shop link ]  Galaxy
 Nameplate       [ shop link ]
 Profile Frame   [ shop link ]
-Copy from user ID [ 1234... ] [Copy their items]
+Copy someone's look [ 1234... ] [Copy their look]
+                    [x] Badges  [x] Shop items  [x] Profile theme
 ```
 
 - **Animated avatar and banner**: paste a GIF link and it animates in Discord. **Preview** plays it right in the app.
 - **Profile theme**: the Nitro two-color profile. Pick a primary and an accent color, and the strip under them previews the gradient. Leave both empty to turn it off.
 - **Shop items**: wear any avatar decoration, profile effect, nameplate or profile frame from the Discord Shop. Click **Open Discord Shop**, open an item, click **Share**, then paste the link in the matching box. Clear a box to remove that item.
-- **Copy from user ID**: see someone with a cool effect? Copy their user ID (Settings > Advanced > Developer Mode, then right-click them > Copy User ID). This copies their decoration, effect, nameplate and frame onto your profile.
+- **Copy someone's look**: paste a user ID (Settings > Advanced > Developer Mode, then right-click them > Copy User ID) and tick what to copy:
+  - **Badges**: every badge they show, using Discord's real icons and their real hover text. Discord only shows dates on Nitro and Server Boost badges, such as "Subscriber since Mar 5, 2019" or "Server boosting since...", so those are the dates you get. This replaces your badge list.
+  - **Shop items**: their decoration, profile effect, nameplate and frame.
+  - **Profile theme**: their two profile colors.
+
+  It never copies their display name, @username or avatar. It also leaves out Staff, Moderator and "Originally known as" badges, so your profile can't be made to pass as theirs. You usually need to share a server with them for Discord to load their profile.
 
 **Badges**: your badge list with pictures, **Browse Discord badges...**, and custom emoji or image badges.
 
@@ -108,7 +114,7 @@ Type these in any chat box. They are **never sent**, and only you see the reply.
 | `$theme ff66cc 5865f2` | Nitro profile theme (primary, accent); `$theme off` removes it |
 | `$decoration <shop link>` | wear a shop decoration; `$decoration off` removes it |
 | `$effect` / `$nameplate` / `$frame <shop link>` | the same for effects, nameplates and frames |
-| `$copy <user id>` | copy someone's decoration, effect, nameplate and frame |
+| `$copy <user id>` | copy someone's look: badges (with hover text), theme and shop items |
 | `$reset` | restore default |
 | `$cshelp` | list commands |
 

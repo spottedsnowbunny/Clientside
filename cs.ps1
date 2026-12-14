@@ -33,7 +33,7 @@ $Help = @"
   cs bannercolor <hex>         banner color
   cs theme <hex> <hex>         Nitro profile theme (primary, accent), or: cs theme off
   cs decoration <shop link>    wear any shop decoration (also: effect, nameplate, frame; "off" removes)
-  cs copy <user id>            copy someone's decoration, effect, nameplate and frame
+  cs copy <user id>            copy someone's look: badges (with hover text), theme, shop items
   cs badge discord <name>      add a real Discord badge, e.g. cs badge discord nitro opal
   cs badge add <url> <text>    add a custom badge from an image link
   cs badge remove <name>       remove a badge
@@ -87,7 +87,11 @@ switch ($Command.ToLower()) {
     }
     "copy" {
         if ($Arg -notmatch '^\d{17,20}$') { throw "Usage: cs copy <user id>   (Developer Mode on, right-click someone, Copy User ID)" }
-        Send @{ copyCosmeticsFrom = $Arg } "Copied their decoration, effect, nameplate and frame."
+        $result = Send-Changes @{ copyLookFrom = @{ userId = $Arg; badges = $true; cosmetics = $true; theme = $true } }
+        $summary = $script:LastAckMessage
+        if (-not $summary -or $summary -eq "applied") { $summary = "Copied their look." }
+        Done $summary
+        Write-Host ("  " + (Get-ResultMessage $result)) -ForegroundColor DarkGray
     }
     "pronouns" {
         Send @{ profile = @{ pronouns = $Arg } } "Pronouns updated."

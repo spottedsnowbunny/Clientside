@@ -25,7 +25,7 @@ $FontTitle  = New-Object System.Drawing.Font("Segoe UI Semibold", 18)
 
 $form = New-Object System.Windows.Forms.Form
 $form.Text = "Clientside"
-$form.ClientSize = New-Object System.Drawing.Size(540, 752)
+$form.ClientSize = New-Object System.Drawing.Size(540, 784)
 $form.StartPosition = "CenterScreen"
 $form.FormBorderStyle = "FixedSingle"
 $form.MaximizeBox = $false
@@ -85,7 +85,7 @@ function Add-ColorPicker($box, [int]$x, [int]$y) {
 function New-Page {
     $p = New-Object System.Windows.Forms.Panel
     $p.Location = New-Object System.Drawing.Point(0, 148)
-    $p.Size = New-Object System.Drawing.Size(540, 512)
+    $p.Size = New-Object System.Drawing.Size(540, 544)
     $p.BackColor = $ColBg
     $form.Controls.Add($p)
     return $p
@@ -190,9 +190,24 @@ foreach ($k in $CosmeticSlots.Keys) {
     $y += 31
 }
 $y += 4
-Add-Label "Copy from user ID" 20 ($y + 3) $FontMain $ColText 130 | Out-Null
+Add-Label "Copy someone's look" 20 ($y + 3) $FontMain $ColText 130 | Out-Null
 $tbCopyFrom = Add-Box 150 $y 220
-$btnCopyFrom = Add-Button "Copy their items" 378 $y 142 26 $ColBlurple
+$btnCopyFrom = Add-Button "Copy their look" 378 $y 142 26 $ColBlurple
+$y += 30
+$copyChecks = [ordered]@{}
+$checkX = 150
+foreach ($part in @(@("badges", "Badges"), @("cosmetics", "Shop items"), @("theme", "Profile theme"))) {
+    $cb = New-Object System.Windows.Forms.CheckBox
+    $cb.Text = $part[1]; $cb.Checked = $true
+    $cb.Location = New-Object System.Drawing.Point($checkX, $y)
+    $cb.Size = New-Object System.Drawing.Size(110, 22)
+    $cb.ForeColor = $ColMuted
+    $script:Parent.Controls.Add($cb)
+    $copyChecks[$part[0]] = $cb
+    $checkX += 115
+}
+$y += 24
+Add-Label "Paste their user ID. Copies their badges (with hover text like 'Subscriber since...'), theme and shop items. Never their name or avatar." 20 $y $FontMain $ColMuted 500 | ForEach-Object { $_.Height = 20; $_.Font = New-Object System.Drawing.Font("Segoe UI", 8.5) } | Out-Null
 
 # ========== Badges tab ==========
 $script:Parent = $pages["Badges"]
@@ -238,10 +253,10 @@ Add-Label "Icon = an emoji or an image link. Hover = the text that shows when yo
 
 # ---------- bottom buttons ----------
 $script:Parent = $form
-$btnReset  = Add-Button "Restore Default" 20 664 160 34 $ColRed
-$btnReload = Add-Button "Reload Discord" 190 664 160 34 $ColButton
-$btnRepair = Add-Button "Repair Discord" 360 664 160 34 $ColButton
-$status = Add-Label "" 20 704 $FontMain $ColMuted 500
+$btnReset  = Add-Button "Restore Default" 20 696 160 34 $ColRed
+$btnReload = Add-Button "Reload Discord" 190 696 160 34 $ColButton
+$btnRepair = Add-Button "Repair Discord" 360 696 160 34 $ColButton
+$status = Add-Label "" 20 736 $FontMain $ColMuted 500
 $status.Height = 44
 
 Show-Tab "Profile"
@@ -607,10 +622,15 @@ $btnCopyFrom.Add_Click({
     try {
         $id = $tbCopyFrom.Text.Trim()
         if ($id -notmatch '^\d{17,20}$') { throw "Paste a Discord user ID (a long number). In Discord: Settings > Advanced > Developer Mode on, then right-click someone > Copy User ID." }
+        $copy = @{ userId = $id }
+        foreach ($k in $copyChecks.Keys) { $copy[$k] = $copyChecks[$k].Checked }
+        if (-not ($copy.badges -or $copy.cosmetics -or $copy.theme)) { throw "Tick at least one thing to copy: Badges, Shop items or Profile theme." }
         Set-Buttons $false
-        Busy "Copying their decoration, effect, nameplate and frame..."
-        $result = Send-Changes @{ copyCosmeticsFrom = $id } $KeepAlive
-        Ok ("Copied! " + (Get-ResultMessage $result))
+        Busy "Copying their look..."
+        $result = Send-Changes @{ copyLookFrom = $copy } $KeepAlive
+        $summary = $script:LastAckMessage
+        if (-not $summary -or $summary -eq "applied") { $summary = "Copied!" }
+        Ok ($summary + " " + (Get-ResultMessage $result))
         $tbCopyFrom.Text = ""
         Refresh-AfterApply
     } catch { Fail $_ } finally { Set-Buttons $true }

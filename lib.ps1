@@ -243,7 +243,7 @@ function Write-ChangesToSettings([hashtable]$Request) {
             }
             if (-not @($me.PSObject.Properties).Count) { $users.PSObject.Properties.Remove($id) }
         }
-        if ($Request.copyCosmeticsFrom) { $script:SkippedShop = $true }
+        if ($Request.copyCosmeticsFrom -or $Request.copyLookFrom) { $script:SkippedShop = $true }
         if ($Request.ContainsKey("themeColors")) {
             if ($null -eq $Request.themeColors) {
                 Set-Prop $cs "themeColors" $null
@@ -270,6 +270,7 @@ function Write-ChangesToSettings([hashtable]$Request) {
 #     themeColors = @("ff66cc", "5865f2")  ($null turns the theme off)
 #     cosmetics = @{ decoration = "<shop link>"; profileEffect = "" }   ("" removes it)
 #     copyCosmeticsFrom = "<user id>"
+#     copyLookFrom = @{ userId = "<user id>"; badges = $true; cosmetics = $true; theme = $true }
 #     reset = $true    (restore default)      reload = $true   (just refresh Discord)
 # -OnWait runs while waiting for Discord, so a window can stay responsive.
 #
@@ -282,6 +283,7 @@ function Send-Changes([hashtable]$Request, [scriptblock]$OnWait) {
 
     $Request.id = [guid]::NewGuid().ToString()
     $script:SkippedShop = $false
+    $script:LastAckMessage = ""   # what Discord said back, e.g. "Copied their 3 badges + profile theme."
     $running = Test-DiscordRunning
 
     if (-not $running -and $Request.reload) {
@@ -318,6 +320,7 @@ function Send-Changes([hashtable]$Request, [scriptblock]$OnWait) {
         try { $ack = [IO.File]::ReadAllText($applied) | ConvertFrom-Json } catch { }
         if ($ack -and $ack.id -eq $Request.id) {
             if (-not $ack.ok) { throw "Discord couldn't apply that: $($ack.message)" }
+            $script:LastAckMessage = [string]$ack.message
             if ($running) { return "live" }
             return "opened"
         }

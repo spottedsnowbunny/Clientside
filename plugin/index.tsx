@@ -15,7 +15,7 @@ import definePlugin, { PluginNative } from "@utils/types";
 import { UserStore } from "@webpack/common";
 
 import { CATALOG } from "./catalog";
-import { copyCosmeticsFrom, COSMETIC_SLOTS, CosmeticKey, CosmeticValue, resolveShopItem } from "./cosmetics";
+import { CopiedLook, copyCosmeticsFrom, copyLookFrom, COSMETIC_SLOTS, CosmeticKey, CosmeticValue, resolveShopItem } from "./cosmetics";
 
 interface CustomBadge {
     /** emoji/text, an https image URL, or "discord:<id>" for a badge from the built-in catalog */
@@ -37,6 +37,8 @@ interface BridgeRequest {
     cosmetics?: Partial<Record<CosmeticKey, string>>;
     /** user ID to copy decoration/effect/nameplate/frame from */
     copyCosmeticsFrom?: string;
+    /** copy another user's style: badges, profile theme and/or shop items */
+    copyLookFrom?: { userId: string; badges?: boolean; cosmetics?: boolean; theme?: boolean; };
     /** [primary, accent] hex colors for the Nitro profile theme, or null to turn it off */
     themeColors?: [string, string] | null;
 }
@@ -73,7 +75,7 @@ const HELP = [
     "Browse every Discord badge with pictures in the Clientside app.",
     "`$theme <hex> <hex>`: Nitro profile theme colors, e.g. `$theme ff66cc 5865f2` (`$theme off` to remove)",
     "`$decoration` / `$effect` / `$nameplate` / `$frame <shop link>`: wear any shop item (`off` to remove)",
-    "`$copy <user id>`: copy someone's decoration, effect, nameplate and frame",
+    "`$copy <user id>`: copy someone's look: their badges (with hover text), profile theme, decoration, effect, nameplate and frame",
     "Avatars and banners can be GIF links, which animate.",
     "`$reset`: restore everything to default",
     "`$cshelp`: show this list",
@@ -288,6 +290,31 @@ const myTheme = (profile: any): [number, number] | null => {
     return colors && profile?.userId && profile.userId === myId() ? [colors[0], colors[1]] : null;
 };
 
+/** Puts a copied look on your profile. Returns a short summary. */
+function applyCopiedLook(look: CopiedLook): string {
+    const done: string[] = [];
+    if (look.cosmetics) {
+        const next: Partial<Record<CosmeticKey, CosmeticValue | "">> = {};
+        for (const { key } of COSMETIC_SLOTS) next[key] = look.cosmetics[key] ?? "";
+        setCosmetics(next);
+        const got = COSMETIC_SLOTS.filter(s => look.cosmetics![s.key]).map(s => s.label);
+        if (got.length) done.push(got.join(", "));
+    }
+    if (look.badges) {
+        setBadges(look.badges);
+        const n = look.badges.length;
+        done.push(n ? `${n} badge${n === 1 ? "" : "s"}` : "badges (they have none, so yours were cleared)");
+    }
+    if (look.themeColors !== undefined) {
+        settings.store.themeColors = look.themeColors;
+        saveStateSoon();
+        if (look.themeColors) done.push("profile theme");
+    }
+    let text = done.length ? `Copied their ${done.join(" + ")}.` : "They don't have any badges, theme or shop items to copy.";
+    if (look.skippedBadges) text += ` (${look.skippedBadges} badge${look.skippedBadges === 1 ? "" : "s"} left out: staff, moderator and old-username badges aren't copied.)`;
+    return text;
+}
+
 // ---- Nitro cosmetics ----
 function setCosmetics(values: Partial<Record<CosmeticKey, CosmeticValue | "">>) {
     updateMe(cur => {
@@ -332,6 +359,11 @@ async function applyRequest(req: BridgeRequest) {
             cosmetics[key] = value.trim() ? await resolveShopItem(key, value) : "";
         }
     }
+    let copied: CopiedLook | undefined;
+    const copy = req.copyLookFrom;
+    if (copy && typeof copy === "object" && typeof copy.userId === "string") {
+        copied = await copyLookFrom(copy.userId, { badges: copy.badges === true, cosmetics: copy.cosmetics === true, theme: copy.theme === true });
+    }
     let theme: [string, string] | null | undefined;
     if (req.themeColors === null) theme = null;
     else if (Array.isArray(req.themeColors)) {
@@ -369,7 +401,10 @@ async function applyRequest(req: BridgeRequest) {
     if (Array.isArray(req.badges)) setBadges(req.badges);
     if (Object.keys(cosmetics).length) setCosmetics(cosmetics);
     if (theme !== undefined) setThemeColors(theme);
+    if (copied) lastCopySummary = applyCopiedLook(copied);
 }
+
+let lastCopySummary = "";
 
 let polling = false;
 // Don't touch the bridge until Discord has fully connected, so shop lookups and
@@ -398,9 +433,10 @@ async function checkBridge() {
 
         try {
             if (req.reload !== true) requireId();
+            lastCopySummary = "";
             await applyRequest(req);
             await saveStateNow(); // so the app reads the new look right after this answer
-            await Native.ack(req.id, true, "applied");
+            await Native.ack(req.id, true, lastCopySummary || "applied");
             if (req.reload === true) setTimeout(() => location.reload(), 250);
         } catch (e) {
             await Native.ack(req.id, false, e instanceof Error ? e.message : String(e));
@@ -496,13 +532,7 @@ function run(input: string): string | Promise<string> {
 
         case "copy":
             if (!arg) return "Usage: `$copy <user id>`. Turn on Developer Mode, right-click someone and pick Copy User ID.";
-            return copyCosmeticsFrom(arg).then(found => {
-                const next: Partial<Record<CosmeticKey, CosmeticValue | "">> = {};
-                for (const { key } of COSMETIC_SLOTS) next[key] = found[key] ?? "";
-                setCosmetics(next);
-                const got = COSMETIC_SLOTS.filter(s => found[s.key]).map(s => s.label);
-                return `Copied their ${got.join(", ")}.`;
-            });
+            return copyLookFrom(arg, { badges: true, cosmetics: true, theme: true }).then(applyCopiedLook);
 
         case "reset":
             restoreDefault();
