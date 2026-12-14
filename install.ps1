@@ -145,9 +145,14 @@ try {
 
     # ---- 6. the `cs` command ----
     Step "Installing the Clientside app and the 'cs' command"
-    foreach ($f in "lib.ps1", "cs.ps1", "app.ps1", "clientside.ico") {
+    foreach ($f in "lib.ps1", "app.ps1", "clientside.ico") {
         Copy-Item (Join-Path $RepoDir $f) (Join-Path $BinDir $f) -Force
     }
+    # The command script must NOT be called cs.ps1: in PowerShell, typing "cs" would run cs.ps1
+    # directly, which Windows blocks by default ("running scripts is disabled"). Named like this,
+    # "cs" always runs cs.cmd, which starts it with the block turned off for that one run.
+    Copy-Item (Join-Path $RepoDir "cs.ps1") (Join-Path $BinDir "clientside-cli.ps1") -Force
+    Remove-Item (Join-Path $BinDir "cs.ps1") -Force -ErrorAction SilentlyContinue
     # Discord badge pictures + catalog for the badge picker
     $badgeSrc = Join-Path $RepoDir "badges"
     $badgeDst = Join-Path $BinDir "badges"
@@ -157,7 +162,7 @@ try {
     } else {
         Copy-Item $badgeSrc $badgeDst -Recurse -Force
     }
-    $shim = "@echo off`r`npowershell -NoProfile -ExecutionPolicy Bypass -File `"%~dp0cs.ps1`" %*`r`n"
+    $shim = "@echo off`r`npowershell -NoProfile -ExecutionPolicy Bypass -File `"%~dp0clientside-cli.ps1`" %*`r`n"
     [IO.File]::WriteAllText((Join-Path $BinDir "cs.cmd"), $shim, (New-Object Text.ASCIIEncoding))
 
     Set-UserPathEntry $BinDir $true

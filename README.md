@@ -157,7 +157,7 @@ Other terminal commands:
 ```
 install.ps1         one-line installer
 app.ps1             the Clientside window
-cs.ps1              the `cs` command
+cs.ps1              the `cs` command (installed as clientside-cli.ps1 so Windows' script block can't stop it)
 lib.ps1             shared code for the app and the command
 clientside.ico      app icon
 badges/             Discord badge pictures + catalog.json
